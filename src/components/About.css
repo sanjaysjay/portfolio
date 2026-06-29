@@ -1,77 +1,83 @@
-.about-section {
-  position: relative;
-}
-
-.about-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.about-content {
-  padding: 3rem;
-  border-radius: var(--radius-lg);
-  max-width: 900px;
+.about__content {
+  max-width: 750px;
+  margin: 0 auto 3.5rem;
   text-align: center;
 }
 
-.about-description {
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.8;
+.about__content p {
+  color: var(--text-secondary);
+  font-size: 1.08rem;
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
 }
 
-.about-info {
+.about__content p:last-child {
+  margin-bottom: 0;
+}
+
+.about__content strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.about__details {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 3rem;
-  margin-top: 3rem;
-  flex-wrap: wrap;
+  gap: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
 }
 
-.info-box {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 1.5rem 2rem;
-  border-radius: var(--radius-md);
-  transition: var(--transition);
-  min-width: 180px;
+.about__detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
 }
 
-.info-box:hover {
-  transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--primary-color);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-.info-value {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.info-label {
-  font-size: 0.9rem;
-  color: var(--text-muted);
+.about__detail-label {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
 }
 
-.mt-4 {
-  margin-top: 2rem;
+.about__detail-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+}
+
+.about__divider {
+  width: 1px;
+  height: 40px;
+  background: var(--border);
 }
 
 @media (max-width: 768px) {
-  .about-content {
-    padding: 2rem 1.5rem;
+  .about__details {
+    flex-wrap: wrap;
+    gap: 1.5rem 2rem;
   }
-  
-  .about-info {
+
+  .about__divider {
+    display: none;
+  }
+
+  .about__content p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about__details {
     gap: 1.5rem;
   }
-  
-  .info-box {
-    width: 100%;
+
+  .about__detail {
+    min-width: 120px;
   }
 }

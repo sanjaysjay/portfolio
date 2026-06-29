@@ -2,39 +2,45 @@ import React from 'react';
 import './About.css';
 
 const About = () => {
-  const infoData = [
-    { label: 'Experience', value: '1+ Years' },
-    { label: 'Projects', value: '5+ Completed' },
-    { label: 'Support', value: 'Online 24/7' }
-  ];
-
   return (
-    <section id="about" className="about-section">
-      <h2 className="section-title">About Me</h2>
-      
-      <div className="about-container">
-        <div className="about-content glass">
-          <p className="about-description">
-            I am an analytical and detail-oriented Computer Science graduate with a passion for web development. 
-            Currently, I am working as a Data Annotation Associate while actively building responsive web applications. 
-            My expertise lies in integrating REST APIs, developing reusable UI components with React.js, and leveraging 
-            technologies like Python, SQL, and JavaScript to solve complex problems.
-          </p>
-          <p className="about-description">
-            I strive to create dynamic, user-friendly, and accessible digital solutions. I am constantly learning and 
-            expanding my skill set to stay current with modern web technologies.
-          </p>
-          
-          <div className="about-info">
-            {infoData.map((info, index) => (
-              <div key={index} className="info-box">
-                <h3 className="info-value text-gradient">{info.value}</h3>
-                <span className="info-label">{info.label}</span>
-              </div>
-            ))}
-          </div>
+    <section id="about" className="about">
+      <div className="section-header reveal">
+        <span className="section-label">About Me</span>
+        <h2 className="section-title">Passionate About Building <span className="text-gradient">Great Software</span></h2>
+      </div>
 
-          <a href="#contact" className="btn btn-primary mt-4">Let's Talk</a>
+      <div className="about__content reveal">
+        <p>
+          I'm an analytical and detail-oriented Computer Science graduate with a passion for creating 
+          responsive, user-friendly web applications. My journey started with curiosity about 
+          how websites work, and evolved into a deep love for frontend development.
+        </p>
+        <p>
+          With hands-on experience in <strong>React.js</strong>, <strong>JavaScript</strong>, and <strong>REST API integration</strong>, 
+          I focus on writing clean, maintainable code and building reusable components that deliver 
+          exceptional user experiences.
+        </p>
+      </div>
+
+      <div className="about__details reveal">
+        <div className="about__detail">
+          <span className="about__detail-label">Location</span>
+          <span className="about__detail-value">Tamil Nadu, India</span>
+        </div>
+        <div className="about__divider"></div>
+        <div className="about__detail">
+          <span className="about__detail-label">Degree</span>
+          <span className="about__detail-value">B.Sc. Computer Science</span>
+        </div>
+        <div className="about__divider"></div>
+        <div className="about__detail">
+          <span className="about__detail-label">Experience</span>
+          <span className="about__detail-value">1+ Years</span>
+        </div>
+        <div className="about__divider"></div>
+        <div className="about__detail">
+          <span className="about__detail-label">Focus</span>
+          <span className="about__detail-value">Frontend Development</span>
         </div>
       </div>
     </section>

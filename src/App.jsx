@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -10,8 +10,38 @@ import Contact from './components/Contact';
 import './App.css';
 
 function App() {
+  const sectionsRef = useRef([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    const revealElements = document.querySelectorAll('.reveal');
+    revealElements.forEach((el) => observer.observe(el));
+
+    return () => {
+      revealElements.forEach((el) => observer.unobserve(el));
+    };
+  }, []);
+
   return (
     <div className="app-container">
+      {/* Ambient background glows */}
+      <div className="ambient-glow glow-1"></div>
+      <div className="ambient-glow glow-2"></div>
+      <div className="ambient-glow glow-3"></div>
+
+      {/* Subtle noise overlay */}
+      <div className="noise-overlay"></div>
+
       <Navbar />
       <main>
         <Hero />
@@ -22,8 +52,8 @@ function App() {
         <Education />
         <Contact />
       </main>
-      <footer style={{ textAlign: 'center', padding: '2rem', borderTop: '1px solid rgba(255,255,255,0.05)', marginTop: '2rem', color: 'var(--text-muted)' }}>
-        <p>&copy; {new Date().getFullYear()} Sanjay A. All rights reserved.</p>
+      <footer className="footer">
+        <p>Designed & Built by <a href="#home">Sanjay A</a> &copy; {new Date().getFullYear()}</p>
       </footer>
     </div>
   );

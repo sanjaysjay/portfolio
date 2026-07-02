@@ -8,7 +8,7 @@ const Projects = () => {
       category: "E-Commerce App",
       description: "A responsive e-commerce platform with product listing, search, cart and authentication. Built with React.js, integrated REST APIs for product data, and managed navigation using React Router.",
       tags: ["React.js", "REST APIs", "React Router", "Auth"],
-      link: "#",
+      link: "https://github.com/sanjaysjay/NXT-Trendz.git",
       number: "01"
     },
     {
